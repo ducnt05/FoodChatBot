@@ -29,7 +29,7 @@ STATIC_HOME_DIR = os.path.join(BASE_DIR, 'web', 'static', 'home')
 app = flask.Flask(__name__, 
                   static_folder=os.path.join('web', 'static'),
                   static_url_path='/static')
-app.secret_key = 'your_secret_key'  # Replace with a secure key in production
+app.secret_key = os.getenv('FLASK_SECRET_KEY', 'development-secret-key')
 chatbot = Chatbot()
 
 @app.route('/')
@@ -153,4 +153,4 @@ def run_server():
     print("🚀 Starting Food Chatbot Server...")
     port = int(os.getenv('PORT', '5000'))
     print(f"📍 Visit: http://localhost:{port}")
-    app.run(host='0.0.0.0', port=port, debug=True)
+    app.run(host='0.0.0.0', port=port, debug=False)
